@@ -1,0 +1,802 @@
+% A counterexample to the last conjecture of Hutchinson and Lai on Spearman's rho and Kendall's tau. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A counterexample to the last conjecture of Hutchinson and Lai on Spearman's rho and Kendall's tau}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\PP}{\mathrm P}
+\newcommand{\EE}{\mathrm E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Spearman's rho and Kendall's tau]{A counterexample to the last conjecture of Hutchinson and Lai on Spearman's rho and Kendall's tau}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{62H20, 62H05, 60E15}
+\keywords{Spearman's rho, Kendall's tau, copula, stochastically increasing, positive dependence}
+
+\begin{document}
+
+\begin{abstract}
+In 1990 Hutchinson and Lai conjectured three inequalities between Spearman's $\rho$ and Kendall's $\tau$ for pairs of
+continuous random variables that are stochastically increasing in each other. Two of them are known to fail, one by an
+exercise in Nelsen's book, the other by a result of Munroe, Ransford and Genest (2010), who left the last one open:
+$\rho\le2\tau-\tau^2$. We show that it is false as well. A distribution on the unit square with constant density on each of
+nine rectangles satisfies the assumptions and has $\tau=9899/20000$ and $\rho=59637/80000$, which is larger than
+$2\tau-\tau^2$ by $0.0005$. This can be checked by hand. The inequality fails for every $\tau$ in $[0.993,1)$, and for
+every integer $N\ge2$ it fails for all $\tau$ in an interval with right end $1-1/N$. In the other direction we prove
+$\rho\le3\tau-2\tau^{3/2}$ if one of the variables is stochastically increasing in the other. For $0\le\tau<1$ this is
+smaller than the largest $\rho$ of arbitrary pairs with the same $\tau$, but for $0<\tau<1$ it is not the best
+possible bound. The best bound is not known.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The conjecture}
+
+Let $X$ and $Y$ be random variables with continuous distribution functions $F$ and $G$. Then $U=F(X)$ and $V=G(Y)$ are
+uniformly distributed on $[0,1]$. The distribution function $C(u,v)=\PP(U\le u,\,V\le v)$ of the pair $(U,V)$ is called
+the \emph{copula} of $X$ and $Y$. Spearman's $\rho$ and Kendall's $\tau$ are defined by
+\begin{equation}\label{eq:def}
+  \rho=12\,\EE(UV)-3,\qquad \tau=4\,\EE\,C(U,V)-1.
+\end{equation}
+The meaning of $\tau$ is simple. Let $(U',V')$ be an independent copy of $(U,V)$. Two points of the plane are called
+\emph{concordant} if one of them lies to the right of the other and above it, and \emph{discordant} if one of them lies
+to the right of the other and below it. For given $(U,V)$ the probability that $U'<U$ and $V'<V$ is $C(U,V)$. So the two points
+are concordant with probability $2\,\EE\,C(U,V)$, and
+\begin{equation}\label{eq:sign}
+  \tau=\PP\bigl((U-U')(V-V')>0\bigr)-\PP\bigl((U-U')(V-V')<0\bigr)
+\end{equation}
+is the probability that they are concordant minus the probability that they are discordant.
+
+We say that $Y$ is \emph{stochastically increasing in} $X$ if for every real number $y$ the conditional probability
+$\PP(Y>y\mid X=t)$ is a nondecreasing function of $t$. The pair $(X,Y)$ is called \emph{stochastically increasing} if $Y$ is
+stochastically increasing in $X$ and $X$ is stochastically increasing in $Y$. This is the definition in
+\cite[p.~305]{MRG}, and the notion goes back to Lehmann \cite{Lehmann}. In terms of $U$ and $V$, the variable $Y$ is
+stochastically increasing in $X$ if and only if $\PP(V\le v\mid U=u)$ is a nonincreasing function of $u$ for every
+$v\in[0,1]$. So everything in this paper depends only on the copula, and from now on we speak about $U$, $V$ and $C$.
+(Conditional probabilities are defined up to null sets. We require that they can be chosen in this way.)
+
+In their book of 1990 Hutchinson and Lai \cite{HL} tested many families of distributions and conjectured that every
+stochastically increasing pair satisfies
+\begin{equation}\label{eq:HL}
+  -1+\sqrt{1+3\tau}\ \le\ \rho\ \le\ \min\bigl(\tfrac32\tau,\;2\tau-\tau^2\bigr).
+\end{equation}
+The book was not available to us. We quote the conjecture from Munroe, Ransford and Genest \cite[(1)]{MRG}. The minimum in
+\eqref{eq:HL} is $\frac32\tau$ for $0\le\tau\le\frac12$ and $2\tau-\tau^2$ for $\frac12\le\tau\le1$.
+
+\subsection{What was known}
+
+The relation between the two coefficients has been studied since the work of Daniels \cite{Daniels} and of Durbin and
+Stuart \cite{DurbinStuart}. For arbitrary pairs the latter proved
+\begin{equation}\label{eq:DS}
+  1-\rho\ge\tfrac12(1-\tau)^2 .
+\end{equation}
+Schreyer, Paulin and Trutschnig \cite{SPT} found the exact set of all points $(\tau,\rho)$ that occur, and raised the same
+question for classes of copulas \cite[Section~6]{SPT}. We know of no answer for stochastically increasing pairs. Cap\'era\`a and
+Genest \cite{CG} proved $\rho\ge\tau\ge0$ under a condition that is weaker than stochastic increase.
+
+Two of the three inequalities in \eqref{eq:HL} are known to be false. An exercise in Nelsen's book
+\cite[Exercise 5.36]{Nelsen} has an example with $\rho>\frac32\tau$, see \cite[p.~306]{MRG}. Munroe, Ransford and Genest
+\cite{MRG} refuted the lower bound, with the copulas $\min(u,v,uv+\theta)$ for very small $\theta>0$. They guessed that an
+equally delicate argument may be needed to prove or disprove the last conjecture \cite[p.~306, p.~309]{MRG}, namely that
+\begin{equation}\label{eq:last}
+  \rho\le2\tau-\tau^2
+\end{equation}
+for all stochastically increasing pairs. Eriksson \cite{ErA} proved in December 2026 that all three inequalities in \eqref{eq:HL}
+are true if $X$ and $Y$ are two order statistics of the same sample, and found the best lower bound
+$\rho\ge1-(1-\tau)^{3/2}$ for pairs with positive likelihood ratio dependence, a condition that is stronger than stochastic
+increase. For stochastically increasing pairs that preprint leaves \eqref{eq:last} open.
+
+For extreme value copulas, which are stochastically increasing, H\"urlimann \cite{H1} published a proof of \eqref{eq:HL}. Mroz
+and Trutschnig \cite[p.~2]{MT} could not follow one step of this proof. They proved in another way that these copulas satisfy
+$\rho\ge3\tau/(2+\tau)$, which is stronger than the lower bound in \eqref{eq:HL}. Extreme value copulas with $\rho>\frac32\tau$
+were found in December 2026, first in the project trureturing \cite{Tru} and later by Ma and Zhang \cite{MZ}. Eriksson
+\cite{ErB} determined the exact set of all points $(\tau,\rho)$ for extreme value copulas. When $\tau$ tends to $0$, the largest
+$\rho$ is $\frac32\tau+\frac3{16}\tau^2$ up to terms of smaller order.
+
+The first doubt about \eqref{eq:last} was raised by H\"urlimann as well: Section~5 of the preprint \cite{H2} of 2004 reports a
+numerical counterexample, an Archimax copula for which an approximation on a grid gives $\tau=0.97836$ and
+$\rho=0.99961>0.99953=2\tau-\tau^2$. This copula satisfies $C(u^s,v^s)=C(u,v)^s$ for all $s>0$, so it is itself an extreme value
+copula, and the formulas for this class give $\rho=0.99930$ for this $\tau$, in agreement with \eqref{eq:last}; see
+Section~\ref{sec:programs}. The summary of the published version \cite{H3} speaks of numerical evidence for the validity of the
+conjecture.
+
+\subsection{Results}
+
+Note that \eqref{eq:last} is the same as $1-\rho\ge(1-\tau)^2$.
+
+\begin{theorem}\label{thm:main}
+Inequality \eqref{eq:last} is false for stochastically increasing pairs. There is a stochastically increasing pair with
+$\rho>2\tau-\tau^2$
+\begin{enumerate}
+\item[(a)] for $\tau=\frac{9899}{20000}=0.49495$, with $\rho=\frac{59637}{80000}=0.7454625$, while
+$2\tau-\tau^2=0.7449244975$;
+\item[(b)] for $\tau=\frac{29899}{45000}=0.66442\dots$, with $\rho=\frac{79879}{90000}=0.88754\dots$, while
+$2\tau-\tau^2=0.88738\dots$;
+\item[(c)] for every $\tau$ with $1-\frac1N-\frac1{18N^2}\le\tau<1-\frac1N$, where $N\ge2$ is any integer;
+\item[(d)] for every $\tau$ with $0.993\le\tau<1$.
+\end{enumerate}
+\end{theorem}
+
+In (a) we have $\tau<\frac12$, and $\rho$ is larger than both $2\tau-\tau^2$ and $\frac32\tau=0.742425$. In (b) the number
+$2\tau-\tau^2$ is the smaller one of the two upper bounds in \eqref{eq:HL}, so there the conjecture fails because of the part
+that was open.
+
+\begin{theorem}\label{thm:bound}
+Let $V$ be stochastically increasing in $U$. Then $\tau\ge0$ and
+\begin{equation}\label{eq:bound}
+  \rho\le3\tau-2\tau^{3/2}.
+\end{equation}
+For $0<\tau<1$ this is not the best possible bound: for given $\tau$ there is a largest value of $\rho$ among all such
+pairs, and it is smaller than $3\tau-2\tau^{3/2}$.
+\end{theorem}
+
+With $1-3\tau+2\tau^{3/2}=(1-\sqrt\tau)^2(1+2\sqrt\tau)$ the bound can also be written as
+\begin{equation}\label{eq:factor}
+  1-\rho\ \ge\ \frac{1+2\sqrt\tau}{(1+\sqrt\tau)^2}\,(1-\tau)^2 .
+\end{equation}
+The factor is $1-\bigl(\sqrt\tau/(1+\sqrt\tau)\bigr)^2$. It decreases from $1$ at $\tau=0$ to $\frac34$ at $\tau=1$. So the
+inequality $1-\rho\ge c\,(1-\tau)^2$ is true with $c=\frac12$ for arbitrary pairs, by \eqref{eq:DS}, and with $c=\frac34$ for
+stochastically increasing pairs. The conjecture asked for $c=1$. By Theorem~\ref{thm:main}(a) the best constant $c$ for
+stochastically increasing pairs is less than $0.998$, and in Section~\ref{sec:questions} we show that it is less than $0.991$.
+
+\subsection{Where the examples come from}
+
+Let $(U,V)$ be uniformly distributed on the union of $N$ equal squares along the diagonal of the unit square. This pair is
+stochastically increasing, $\tau=1-1/N$ and $\rho=1-1/N^2$, so that equality holds in \eqref{eq:last}. We change this
+distribution a little for $N=2$. Some mass is moved from the first square and from the corner of the second square next to it
+into two thin rectangles beside the diagonal, see Figure~\ref{fig:example}. This does not destroy the stochastic increase as long
+as the mass is small, and if the rectangles are thin enough, it makes $\rho-(2\tau-\tau^2)$ positive.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=4.6]
+\fill[gray!50] (0,0) rectangle (0.5,0.5);
+\fill[gray!50] (0.5,0.5) rectangle (1,1);
+\draw (0,0) rectangle (1,1);
+\draw (0.5,0) -- (0.5,1);
+\draw (0,0.5) -- (1,0.5);
+\node[below] at (0.5,0) {$\frac12$};
+\node[left] at (0,0.5) {$\frac12$};
+\begin{scope}[shift={(1.45,0)}]
+\fill[gray!50] (0,0) rectangle (0.5,0.5);
+\fill[gray!12] (0,0.5) rectangle (0.5,0.55);
+\fill[gray!12] (0.5,0) rectangle (0.55,0.5);
+\fill[gray!50] (0.55,0.5) rectangle (1,1);
+\fill[gray!50] (0.5,0.55) rectangle (0.55,1);
+\draw (0,0) rectangle (1,1);
+\draw (0.5,0) -- (0.5,1);
+\draw (0.55,0) -- (0.55,1);
+\draw (0,0.5) -- (1,0.5);
+\draw (0,0.55) -- (1,0.55);
+\node[below] at (0.46,0) {$\frac12$};
+\node[below] at (0.6,0) {$\frac{11}{20}$};
+\node[left] at (0,0.46) {$\frac12$};
+\node[left] at (0,0.6) {$\frac{11}{20}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two equal squares, where \eqref{eq:last} is an equality, and the example in Theorem~\ref{thm:main}(a). The
+density is about $2$ in the dark cells, $\frac15$ in the two light cells beside the diagonal, and $0$ in the white cells.}
+\label{fig:example}
+\end{figure}
+
+Section~\ref{sec:tables} contains two lemmas about such distributions. We prove Theorem~\ref{thm:main}(a) and (b) in
+Section~\ref{sec:examples}, parts (c) and (d) in Section~\ref{sec:family}, and Theorem~\ref{thm:bound} in Section~\ref{sec:bound},
+where we also compare it with other bounds. Section~\ref{sec:questions} has examples with a larger violation and some questions.
+Section~\ref{sec:programs} describes two programs that check the results.
+
+\section{Tables and ordinal sums}\label{sec:tables}
+
+Let $p=(p_{ij})$ be a matrix with nonnegative entries that add up to $1$, and suppose that all row sums $r_i$ and all column
+sums $c_j$ are positive. We divide $[0,1]$ from left to right into intervals $I_1,I_2,\dots$ of lengths $r_1,r_2,\dots$, and a
+second time into intervals $J_1,J_2,\dots$ of lengths $c_1,c_2,\dots$. Let $(U,V)$ lie in the cell $I_i\times J_j$ with
+probability $p_{ij}$, and let it be uniformly distributed inside this cell. Then $U$ lies in $I_i$ with probability $r_i$ and is
+uniformly distributed there. So $U$ is uniformly distributed on $[0,1]$, and the same is true for $V$. We call the
+distribution function of $(U,V)$ the \emph{copula of the table} $p$. Such copulas are also known as checkerboard copulas. For the
+table with one cell $U$ and $V$ are independent.
+
+\begin{lemma}\label{lem:table}
+Let $x_i$ and $y_j$ be the midpoints of $I_i$ and $J_j$. The copula of the table $p$ has the following properties.
+\begin{enumerate}
+\item[(a)] $\rho=12\sum_{i,j}p_{ij}x_iy_j-3$.
+\item[(b)] $\tau=2(K-D)$, where $K$ is the sum of $p_{ij}p_{kl}$ over all $i<k$ and $j<l$, and $D$ is the sum of $p_{ij}p_{kl}$
+over all $i<k$ and $j>l$.
+\item[(c)] $V$ is stochastically increasing in $U$ if and only if for every $j$ the numbers $(p_{i1}+\dots+p_{ij})/r_i$ do not
+increase with $i$. For $U$ and $V$ exchanged the same is true with rows and columns exchanged.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Inside a cell $U$ and $V$ are independent and have the means $x_i$ and $y_j$.
+
+(b) Let $(U,V)$ and its independent copy $(U',V')$ lie in the cells $I_i\times J_j$ and $I_k\times J_l$. If $i=k$, then under this
+condition $U-U'$ is symmetric about $0$ and independent of $V-V'$, so the two points are concordant or discordant with equal
+probabilities. The same is true if $j=l$. If $i\ne k$ and $j\ne l$, then the points are concordant if $(i-k)(j-l)>0$ and
+discordant if $(i-k)(j-l)<0$. In $K$ and $D$ every unordered pair of cells is counted once. So \eqref{eq:sign} gives
+$\tau=2K-2D$.
+
+(c) For $u$ in the interior of $I_i$ the conditional distribution of $V$ given $U=u$ does not depend on $u$. Its distribution
+function is linear on every $J_j$ and has the value $(p_{i1}+\dots+p_{ij})/r_i$ at the right end of $J_j$. Hence these functions
+are ordered on all of $[0,1]$ if and only if they are ordered at these ends.
+\end{proof}
+
+Now let $C_1,\dots,C_n$ be copulas with the values $\tau_k$ and $\rho_k$, and let $w_1,\dots,w_n$ be positive numbers with sum
+$1$. We divide $[0,1]$ from left to right into intervals $L_1,\dots,L_n$ with these lengths. With probability $w_k$ we take a
+random pair with copula $C_k$ and scale it to a point $(U,V)$ of the square $L_k\times L_k$. The distribution function of $(U,V)$ is
+again a copula. It is called the \emph{ordinal sum} of $C_1,\dots,C_n$ with the \emph{weights} $w_1,\dots,w_n$. The ordinal sum
+of the copulas of tables $p^{(k)}$ is the copula of the table that has the blocks $w_kp^{(k)}$ along the diagonal and is $0$
+elsewhere.
+
+\begin{lemma}\label{lem:sum}
+For the ordinal sum we have
+\[
+  1-\tau=\sum_{k=1}^nw_k^2(1-\tau_k),\qquad 1-\rho=\sum_{k=1}^nw_k^3(1-\rho_k).
+\]
+If $V$ is stochastically increasing in $U$ for every $C_k$, then the same is true for the ordinal sum. This also holds with $U$
+and $V$ exchanged.
+\end{lemma}
+
+Both formulas are known, see Kokol Bukov\v{s}ek, Lazi\'c, Moj\v{s}kerc and Stopar \cite[Propositions~3.1 and~3.2]{KLMS}, who note
+that the one for $\rho$ had appeared before without a proof. We include a short proof.
+
+\begin{proof}
+Two independent points lie in the same square $L_k\times L_k$ with probability $w_k^2$. If they lie in different squares, they are
+concordant. So $\tau=1-\sum w_k^2+\sum w_k^2\tau_k$. For $\rho$ we use
+\[
+  1-\rho=6\,\EE(U-V)^2,
+\]
+which follows from \eqref{eq:def} and $\EE U^2=\EE V^2=\frac13$. In the square $L_k\times L_k$ the difference $U-V$ is $w_k$ times
+the difference for $C_k$, so $1-\rho=\sum w_k\cdot w_k^2(1-\rho_k)$.
+
+Now fix $v$ in the interior of $L_l$. The probability $\PP(V\le v\mid U=u)$ is $1$ for $u\in L_k$ with $k<l$, it is $0$ for
+$u\in L_k$ with $k>l$, and for $u\in L_l$ it is a nonincreasing function of $u$ with values in $[0,1]$ by the assumption about
+$C_l$. So it is a nonincreasing function of $u\in[0,1]$. For the ends of the intervals the claim follows by continuity in $v$ from
+the right.
+\end{proof}
+
+For independent $U$ and $V$ we have $\tau=\rho=0$. So an ordinal sum of independence copulas has $1-\tau=\sum w_k^2$ and
+$1-\rho=\sum w_k^3$, and since $\bigl(\sum w_k^2\bigr)^2\le\sum w_k\sum w_k^3$, it satisfies \eqref{eq:last}. Equality holds if and
+only if all weights are equal.
+
+\section{Two examples}\label{sec:examples}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Let $C$ be the copula of the table
+\[
+  P_1=\frac1{200}\begin{pmatrix}99&1&0\\1&0&9\\0&9&81\end{pmatrix}.
+\]
+The row sums and the column sums are $\frac{100}{200}$, $\frac{10}{200}$, $\frac{90}{200}$. So $[0,1]$ is divided at
+$\frac12$ and $\frac{11}{20}$.
+
+\emph{Stochastic increase.} The numbers in Lemma~\ref{lem:table}(c) are $\frac{99}{100},\frac1{10},0$ for $j=1$, then
+$1,\frac1{10},\frac1{10}$ for $j=2$, and $1,1,1$ for $j=3$. They do not increase. The matrix is symmetric, so the same is true
+with rows and columns exchanged.
+
+\emph{Kendall's $\tau$.} We have
+\[
+  200^2K=99(0+9+9+81)+1(9+81)+1(9+81)=9981,\qquad 200^2D=1\cdot1+9\cdot9=82,
+\]
+and $\tau=2(9981-82)/200^2=9899/20000$.
+
+\emph{Spearman's $\rho$.} The midpoints of the three intervals are $\frac{10}{40}$, $\frac{21}{40}$ and $\frac{31}{40}$. So
+\[
+  \sum p_{ij}x_ix_j=\frac{99\cdot10^2+2\cdot1\cdot10\cdot21+2\cdot9\cdot21\cdot31+81\cdot31^2}{200\cdot40^2}=\frac{99879}{320000}
+\]
+and $\rho=12\cdot99879/320000-3=59637/80000$.
+
+\emph{Comparison.} $1-\rho=20363/80000=0.2545375$, and $(1-\tau)^2=(10101/20000)^2=0.25507\dots$ is larger. The exact
+difference is
+\[
+  \rho-(2\tau-\tau^2)=(1-\tau)^2-(1-\rho)=\frac{215201}{400000000}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+Now let $C$ be the copula of the table
+\[
+  P_2=\frac1{300}\begin{pmatrix}99&1&0&0\\1&0&9&0\\0&9&81&0\\0&0&0&100\end{pmatrix}.
+\]
+It is the ordinal sum of the copula of $P_1$ and of the independence copula with the weights $\frac23$ and $\frac13$. Row and
+column sums are $\frac{100}{300}$, $\frac{10}{300}$, $\frac{90}{300}$, $\frac{100}{300}$. The numbers in
+Lemma~\ref{lem:table}(c) are $\frac{99}{100},\frac1{10},0,0$ for $j=1$, then $1,\frac1{10},\frac1{10},0$ for $j=2$, and
+$1,1,1,0$ for $j=3$. The matrix is symmetric. So the pair is stochastically increasing. Moreover
+\begin{gather*}
+  300^2K=99\cdot199+1\cdot190+1\cdot190+9\cdot100+9\cdot100+81\cdot100=29981,\\
+  300^2D=1\cdot1+9\cdot9=82,\qquad\tau=\frac{2(29981-82)}{300^2}=\frac{29899}{45000}.
+\end{gather*}
+The midpoints are $\frac{10}{60}$, $\frac{21}{60}$, $\frac{31}{60}$ and $\frac{50}{60}$. So
+\[
+  \sum p_{ij}x_ix_j=\frac{99\cdot10^2+2\cdot1\cdot10\cdot21+2\cdot9\cdot21\cdot31+81\cdot31^2+100\cdot50^2}{300\cdot60^2}
+  =\frac{349879}{1080000}
+\]
+and $\rho=12\cdot349879/1080000-3=79879/90000$. Finally
+\[
+  1-\rho=\frac{10121}{90000}=0.11245\dots<0.11261\dots=\Bigl(\frac{15101}{45000}\Bigr)^2=(1-\tau)^2,
+\]
+and the exact difference is $317701/2025000000$. The values of $\tau$ and $\rho$ also follow from (a) and
+Lemma~\ref{lem:sum}.
+\end{proof}
+
+\begin{remark}
+The violation is strict, so it survives small changes. For example, let $C'(u,v)=uv+\frac12uv(1-u)(1-v)$. This is a copula with
+density $1+\frac12(1-2u)(1-2v)\ge\frac12$, and the derivative $v+\frac12v(1-v)(1-2u)$ with respect to $u$ is strictly decreasing
+in $u$ for $0<v<1$. So for $0<\varepsilon<1$ the mixture $(1-\varepsilon)C+\varepsilon C'$ of the copula $C$ in (a) with $C'$ has a
+positive density, and the monotonicity in the definition of stochastic increase is strict, in both directions. The values of
+$\tau$ and $\rho$ are polynomials in $\varepsilon$, so $\rho>2\tau-\tau^2$ remains true for small $\varepsilon$.
+\end{remark}
+
+\begin{remark}
+A table with only two rows never gives a counterexample. For every such table $\rho=\frac32\tau$ and $\tau\le\frac12$, and then
+\eqref{eq:last} holds if $\tau\ge0$. This follows from Lemma~\ref{lem:kernel}(b) below, whose proof does not use the stochastic
+increase: the function $s(u,u')$ is a constant $s_0\le1$ for $u<r_1<u'$ and $0$ for the other pairs $u<u'$, so that
+$\tau=2r_1(1-r_1)s_0$ and $\rho=3r_1(1-r_1)s_0$.
+\end{remark}
+
+\section{A family of tables, and values of \texorpdfstring{$\tau$}{tau} near 1}\label{sec:family}
+
+For $0<h<\frac12$ and $0\le t\le2h^2$ let
+\[
+  T(h,t)=\begin{pmatrix}\frac12-t&t&0\\ t&2h^2-t&h-2h^2\\ 0&h-2h^2&2\bigl(\frac12-h\bigr)^2\end{pmatrix}.
+\]
+The entries are nonnegative, and the row sums and the column sums are $\frac12$, $h$ and $\frac12-h$. We have
+$P_1=T\bigl(\frac1{20},\frac1{200}\bigr)$. For $t=0$ the copula of the table is the ordinal sum of two independence copulas with
+weights $\frac12$.
+
+\begin{lemma}\label{lem:family}
+Let $0<h<\frac12$ and $0\le t\le2h^2$. The copula of $T(h,t)$ has the following properties.
+\begin{enumerate}
+\item[(a)] It is stochastically increasing if and only if $t\le h/(1+2h)$. If $h\le\frac14(\sqrt5-1)=0.309\dots$, then this holds for
+all $t\le2h^2$.
+\item[(b)] $\tau=\frac12-(1+4h^2)t$ and $\rho=\frac34-\frac34(1+2h)^2t$.
+\item[(c)] $\rho-(2\tau-\tau^2)=\bigl(\frac14-3h+h^2\bigr)t+(1+4h^2)^2t^2$. This is positive for all $t$ with $0<t\le2h^2$ if
+$h\le\frac12(3-2\sqrt2)=0.0857\dots$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The matrix is symmetric, so it is enough to consider one direction. The numbers in Lemma~\ref{lem:table}(c) are $1-2t$,
+$t/h$, $0$ for $j=1$ and $1$, $2h$, $2h$ for $j=2$, because $h-2h^2=2h(\frac12-h)$. So the condition is $t/h\le1-2t$, that is
+$t\le h/(1+2h)$. It holds for $t=2h^2$ if and only if $2h(1+2h)\le1$, and this means $h\le\frac14(\sqrt5-1)$.
+
+(b) The cells $(1,1)$, $(1,2)$ and $(2,1)$ together have the mass $\frac12+t$. So the four cells $(2,2)$, $(2,3)$, $(3,2)$ and
+$(3,3)$ together have the mass $\frac12-t$. The sum of the third row and that of the third column are $\frac12-h$. Hence
+\begin{align*}
+  K&=\bigl(\tfrac12-t\bigr)^2+2t\bigl(\tfrac12-h\bigr)+(2h^2-t)\cdot2\bigl(\tfrac12-h\bigr)^2,\\
+  D&=t^2+(h-2h^2)^2=t^2+4h^2\bigl(\tfrac12-h\bigr)^2 .
+\end{align*}
+This gives $K-D=\frac14-2ht-2t(\frac12-h)^2=\frac14-\frac12t-2h^2t$, and $\tau=2(K-D)$. For $t=0$ we have $\rho=\frac34$ by
+Lemma~\ref{lem:sum}. The table $T(h,t)$ differs from $T(h,0)$ by $-t$ in the cells $(1,1)$, $(2,2)$ and by $t$ in the cells
+$(1,2)$, $(2,1)$. This changes the sum in Lemma~\ref{lem:table}(a) by $-t(x_2-x_1)^2$, where
+$x_2-x_1=\frac{1+h}2-\frac14=\frac{1+2h}4$. So $\rho=\frac34-12t\cdot\frac1{16}(1+2h)^2$.
+
+(c) From (b) we get
+\begin{align*}
+  (1-\tau)^2-(1-\rho)&=\bigl(\tfrac12+(1+4h^2)t\bigr)^2-\tfrac14-\tfrac34(1+2h)^2t\\
+  &=\bigl((1+4h^2)-\tfrac34(1+2h)^2\bigr)t+(1+4h^2)^2t^2,
+\end{align*}
+and $(1+4h^2)-\frac34(1+4h+4h^2)=\frac14-3h+h^2$. The smaller zero of $\frac14-3h+h^2$ is $\frac12(3-2\sqrt2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c)]
+Let $N\ge2$ and $0<t\le\frac1{72}$. We take the ordinal sum of the copula of $T(\frac1{12},t)$ with weight $\frac2N$ and of $N-2$
+independence copulas with weight $\frac1N$ each. It is stochastically increasing by Lemmas~\ref{lem:family}(a)
+and~\ref{lem:sum}. The copula of $T(\frac1{12},t)$ has $1-\tau=\frac12+\frac{37}{36}t$ and
+$1-\rho=\frac14+\frac{49}{48}t$. So for the ordinal sum
+\begin{align*}
+  1-\tau&=\frac4{N^2}\Bigl(\frac12+\frac{37}{36}t\Bigr)+\frac{N-2}{N^2}=\frac1N+\frac{37t}{9N^2},\\
+  1-\rho&=\frac8{N^3}\Bigl(\frac14+\frac{49}{48}t\Bigr)+\frac{N-2}{N^3}=\frac1{N^2}+\frac{49t}{6N^3},
+\end{align*}
+and
+\[
+  \rho-(2\tau-\tau^2)=(1-\tau)^2-(1-\rho)=\Bigl(\frac{74}9-\frac{49}6\Bigr)\frac t{N^3}+\Bigl(\frac{37t}{9N^2}\Bigr)^2
+  =\frac t{18N^3}+\Bigl(\frac{37t}{9N^2}\Bigr)^2>0 .
+\]
+When $t$ runs through the interval $(0,\frac1{72}]$, $\tau$ takes all values from $1-\frac1N-\frac{37}{648N^2}$ to $1-\frac1N$,
+the first one included and the last one excluded. Since $\frac{37}{648}>\frac1{18}$, these are all values in (c).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(d)]
+Let $\alpha=\frac{10101}{20000}$ and $\beta=\frac{20363}{80000}$ be the values of $1-\tau$ and $1-\rho$ for the copula of $P_1$,
+and let
+\[
+  \varepsilon=1-\frac\beta{\alpha^2}=\frac{215201}{102030201}>0.0021 .
+\]
+Let $n\ge71$ be an integer and $0\le x\le1$. We take $n$ copies of the copula of $P_1$ with weight $\frac1{n+x}$ and, if $x>0$, one
+more copy with weight $\frac x{n+x}$. Their ordinal sum is stochastically increasing, and by Lemma~\ref{lem:sum} it has
+\begin{equation}\label{eq:copies}
+  1-\tau=\alpha\,\frac{n+x^2}{(n+x)^2},\qquad 1-\rho=\beta\,\frac{n+x^3}{(n+x)^3}.
+\end{equation}
+So $1-\rho<(1-\tau)^2$ is the same as
+\[
+  (1-\varepsilon)\,Q<(n+x^2)^2\qquad\text{with}\quad Q=(n+x^3)(n+x).
+\]
+Expanding the products we see that $(n+x^2)^2=Q-nx(1-x)^2$. So we have to show that
+\begin{equation}\label{eq:toshow}
+  nx(1-x)^2<\varepsilon Q .
+\end{equation}
+Now $\frac4{27}-x(1-x)^2=\frac1{27}(3x-1)^2(4-3x)\ge0$ and $Q\ge n^2$. So \eqref{eq:toshow} holds if $\varepsilon n>\frac4{27}$, and
+this is true because $\varepsilon n>0.0021\cdot71=0.1491>0.1482>\frac4{27}$.
+
+It remains to see which values $\tau$ takes. For fixed $n$ the number $1-\tau$ in \eqref{eq:copies} is a continuous function of
+$x$. Its value is $\frac\alpha n$ for $x=0$ and $\frac\alpha{n+1}$ for $x=1$. So it takes all values between these two. Together, for
+all $n\ge71$, we get all values of $1-\tau$ in the interval $(0,\frac\alpha{71}]$. Since $\frac\alpha{71}=0.00711\dots>0.007$, this
+proves (d).
+\end{proof}
+
+\section{An upper bound}\label{sec:bound}
+
+In this section $V$ is stochastically increasing in $U$. We do not assume the other direction. Let
+$F_u(v)=\PP(V\le v\mid U=u)$. For every $v$ this is a nonincreasing function of $u$. For $0<u<u'<1$ let
+\[
+  s(u,u')=\PP(Z<Z')-\PP(Z>Z'),
+\]
+where $Z$ and $Z'$ are independent random variables with the distribution functions $F_u$ and $F_{u'}$. We put
+$\Delta=\{(u,u'):0<u<u'<1\}$.
+
+\begin{lemma}\label{lem:kernel}
+\begin{enumerate}
+\item[(a)] $0\le s(u,u')\le1$ for all $(u,u')\in\Delta$.
+\item[(b)] We have
+\[
+  \tau=2\iint_\Delta s(u,u')\,du\,du',\qquad\rho=6\iint_\Delta(u'-u)\,s(u,u')\,du\,du'.
+\]
+\item[(c)] $s(u,u')\ge\frac12\bigl(F_u(c)-F_{u'}(c)\bigr)^2$ for all $(u,u')\in\Delta$ and all $c\in[0,1]$. In particular,
+$s(u,u')=0$ implies $F_u=F_{u'}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) and (c). We write $F=F_u$ and $G=F_{u'}$. Then $G\le F$. Let
+\[
+  g(z)=\PP(Z<z)-\PP(Z>z)=F(z-)+F(z)-1,
+\]
+where $F(z-)$ is the limit from the left. This is a nondecreasing function. Let $W$ be uniformly distributed on $(0,1)$, and let
+$Z_1$ and $Z_2$ be the smallest numbers with $F(Z_1)\ge W$ and $G(Z_2)\ge W$. They have the distribution functions $F$ and $G$, and
+$Z_1\le Z_2$ because $G\le F$. So $s(u,u')=\EE\,g(Z_2)$. Moreover $\EE\,g(Z_1)=0$, because this is $\PP(Z<Z_1)-\PP(Z>Z_1)$ for two
+independent variables with the same distribution, if we choose $Z$ independent of $W$. Hence
+\[
+  s(u,u')=\EE\bigl(g(Z_2)-g(Z_1)\bigr)\ge0,
+\]
+and $s(u,u')\le1$ is clear. Now let $G(c)<W<F(c)$. Then $Z_1\le c<Z_2$. So $F(Z_2)\ge F(Z_2-)\ge F(c)\ge F(Z_1)$, and
+$F(Z_1-)\le W$ by the choice of $Z_1$. This gives $g(Z_2)-g(Z_1)\ge F(c)-W$, and therefore
+\[
+  s(u,u')\ge\int_{G(c)}^{F(c)}\bigl(F(c)-w\bigr)\,dw=\tfrac12\bigl(F(c)-G(c)\bigr)^2 .
+\]
+
+(b) By \eqref{eq:sign}, $\tau$ is the mean of $\sgn(U'-U)\sgn(V'-V)$. The pairs with $U<U'$ and those with $U>U'$ contribute the
+same, and this gives the first formula. For the second one note that $V'$ is uniformly distributed and independent of $(U,V)$. So
+$\EE(U\,1_{V'<V})=\EE(UV)$, and since the two copies can be exchanged,
+\[
+  \EE(U'\,1_{V'<V})=\EE(U\,1_{V<V'})=\EE\bigl(U(1-V)\bigr)=\tfrac12-\EE(UV).
+\]
+Hence $\EE\bigl((U-U')\,1_{V'<V}\bigr)=2\,\EE(UV)-\frac12$. Exchanging the copies again we see that
+$\EE\bigl((U'-U)\,1_{V<V'}\bigr)$ has the same value. The sum of the two is
+\[
+  \EE\bigl((U'-U)\sgn(V'-V)\bigr)=4\,\EE(UV)-1=\tfrac13\rho .
+\]
+Again the pairs with $U<U'$ contribute one half, and the second formula follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+We have $\tau\ge0$ by Lemma~\ref{lem:kernel}. Let $d=1-\sqrt\tau$, and let $s^*(u,u')=1$ if $u'-u>d$, and $s^*(u,u')=0$ otherwise.
+Then
+\[
+  \iint_\Delta s^*=\tfrac12(1-d)^2=\tfrac12\tau=\iint_\Delta s .
+\]
+Since $0\le s\le1$, the difference $s^*-s$ is nonnegative where $u'-u>d$ and nonpositive where $u'-u<d$. So
+\begin{equation}\label{eq:bathtub}
+  \iint_\Delta(u'-u)(s^*-s)=\iint_\Delta(u'-u-d)(s^*-s)\ge0,
+\end{equation}
+and
+\[
+  \rho\le6\iint_\Delta(u'-u)\,s^*=6\int_d^1z(1-z)\,dz=1-3d^2+2d^3=3\tau-2\tau^{3/2} .
+\]
+
+Suppose that equality holds for a pair with $0<\tau<1$. Then $0<d<1$, and \eqref{eq:bathtub} shows that $s=s^*$ almost everywhere on
+$\Delta$. The triples $u_1<u_2<u_3$ in $(0,1)$ with $u_2-u_1<d$, $u_3-u_2<d$ and $u_3-u_1>d$ form a nonempty open set. So there is
+such a triple with $s(u_1,u_2)=s(u_2,u_3)=0$ and $s(u_1,u_3)=1$. By Lemma~\ref{lem:kernel}(c) we get $F_{u_1}=F_{u_2}=F_{u_3}$ and
+therefore $s(u_1,u_3)=0$, a contradiction. Hence \eqref{eq:bound} is strict for $0<\tau<1$.
+
+It remains to show that for given $\tau$ there is a largest $\rho$. The variable $V$ is stochastically increasing in $U$ if and only
+if $C(u,v)$ is a concave function of $u$ for every $v$, see \cite[p.~307]{MRG}. So the copulas with this property form a closed
+set with respect to uniform convergence. The set of all copulas is compact, since copulas satisfy a common Lipschitz condition.
+Moreover, $\rho=12\iint C(u,v)\,du\,dv-3$ and $\tau$ are continuous on it. For $\tau$, let $C_n$ converge uniformly to $C$, and let
+$(U_n,V_n)$ have the copula $C_n$. Then $\EE\,C_n(U_n,V_n)-\EE\,C(U_n,V_n)$ tends to $0$, and $\EE\,C(U_n,V_n)$ tends to $\EE\,C(U,V)$,
+because $(U_n,V_n)$ converges in distribution to $(U,V)$. So $\rho$ has a largest value on the compact set of all copulas with the
+given $\tau$ for which $V$ is stochastically increasing in $U$. This set is not empty. It contains the ordinal sum of the
+independence copula with weight $\sqrt{1-\tau}$ and of the copula of a pair with $U=V$, for which $\tau=1$, with weight
+$1-\sqrt{1-\tau}$.
+\end{proof}
+
+\subsection*{Comparison with other bounds}
+
+(i) If $C(u,v)\ge uv$ for all $u$ and $v$, then \eqref{eq:def} gives $\tau\ge4\,\EE(UV)-1=\frac13\rho$. So $\rho\le3\tau$ is true for all
+pairs with positive quadrant dependence. For stochastically increasing pairs \eqref{eq:bound} is better.
+
+(ii) For arbitrary pairs the largest $\rho$ for given $\tau$ was found by Schreyer, Paulin and Trutschnig
+\cite[Theorems~3.6 and~5.1]{SPT}. It is attained by ordinal sums of copulas with $V=1-U$, for which $\tau=\rho=-1$. The weights are
+$r,\dots,r,xr$ with $m\ge1$ weights $r$, where $0\le x\le1$ and $r=1/(m+x)$. By Lemma~\ref{lem:sum} we have
+$1-\tau=2r^2(m+x^2)$ and $1-\rho=2r^3(m+x^3)$ for these, and
+\[
+  \tfrac34(1-\tau)^2-(1-\rho)=r^4\bigl(3(m+x^2)^2-2(m+x^3)(m+x)\bigr)=r^4\bigl(m^2-2mx(1-3x+x^2)+x^4\bigr)>0,
+\]
+because $2x(1-3x+x^2)\le2x(1-2x)\le\frac14$. So the largest $\rho$ for arbitrary pairs satisfies $1-\rho<\frac34(1-\tau)^2$ for
+every $\tau<1$. By \eqref{eq:factor} it is larger than the bound \eqref{eq:bound} for every $\tau$ with $0\le\tau<1$.
+
+(iii) Another bound follows from two recent results on Chatterjee's coefficient
+$\xi=6\iint\PP(V\le v\mid U=u)^2\,du\,dv-2$. Rockel \cite[Theorem~1.1]{Rockel} proved that $\xi\le\tau$ if $V$ is stochastically
+increasing in $U$, and Ansari and Rockel \cite[Theorem~1]{AR} determined the largest $\rho$ for given $\xi$. Together this gives
+$\rho\le M(\tau)$, where $M$ is the increasing function on $[0,1]$ with
+\[
+  M\bigl(\tfrac12b^2-\tfrac15b^3\bigr)=b-\tfrac3{10}b^2\quad(0\le b\le1),\qquad
+  M\bigl(1-c+\tfrac3{10}c^2\bigr)=1-\tfrac12c^2+\tfrac15c^3\quad(0\le c\le1).
+\]
+Our bound \eqref{eq:bound} is smaller than $M(\tau)$ for $0<\tau<1$. Indeed, for $\tau=1-c+\frac3{10}c^2$ we get from
+\eqref{eq:factor}
+\[
+  M(\tau)-(3\tau-2\tau^{3/2})\ge\tfrac34(1-\tau)^2-\bigl(1-M(\tau)\bigr)=c^2\bigl(\tfrac14-\tfrac14c+\tfrac{27}{400}c^2\bigr)>0,
+\]
+because the discriminant $\frac1{16}-\frac{27}{400}$ is negative. For $\tau=\frac12b^2-\frac15b^3$ we use
+$2\tau^{3/2}\ge3y\tau-y^3$, which holds for all $y\ge0$ since $2\tau^{3/2}-3y\tau+y^3=(\sqrt\tau-y)^2(2\sqrt\tau+y)$. With $y=\frac35b$
+this gives
+\[
+  M(\tau)-(3\tau-2\tau^{3/2})\ge b\bigl(1-\tfrac95b+\tfrac{321}{250}b^2-\tfrac9{25}b^3\bigr)>0 .
+\]
+The polynomial in parentheses is decreasing, because the discriminant of its derivative is negative, and its value for $b=1$ is
+$\frac{31}{250}$. Table~\ref{tab:bounds} contains some values.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$\tau$ & conjecture \eqref{eq:HL} & Theorem~\ref{thm:bound} & $M(\tau)$ & arbitrary pairs\\
+\midrule
+$0.10$ & $0.1500$ & $0.2368$ & $0.4250$ & $0.5770$\\
+$0.25$ & $0.3750$ & $0.5000$ & $0.6466$ & $0.7014$\\
+$0.50$ & $0.7500$ & $0.7929$ & $0.8583$ & $0.8750$\\
+$0.75$ & $0.9375$ & $0.9510$ & $0.9670$ & $0.9688$\\
+$0.90$ & $0.9900$ & $0.9924$ & $0.9949$ & $0.9950$\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds for $\rho$: the conjectured one, which is not true in general, the bound of Theorem~\ref{thm:bound}, the
+bound $M(\tau)$, and the largest value for arbitrary pairs. The numbers are rounded.}
+\label{tab:bounds}
+\end{table}
+
+\section{Larger violations and questions}\label{sec:questions}
+
+The two squares in Figure~\ref{fig:example} play different roles in our first example. If both of them give away mass, the
+violation is more than twice as large.
+
+\begin{proposition}\label{prop:S}
+For an integer $m\ge3$ let
+\[
+  S_m=\frac1{2m(m-1)}\begin{pmatrix}(m-1)(m-2)&m-2&1&0\\ m-2&0&0&1\\ 1&0&0&m-2\\ 0&1&m-2&(m-1)(m-2)\end{pmatrix}.
+\]
+The copula of $S_m$ is stochastically increasing, and
+\begin{gather*}
+  \tau=\frac12-\frac{m+1}{m^2(m-1)},\qquad\rho=\frac34-\frac3{4m^2}-\frac{3(m+1)}{m^3(m-1)},\\
+  \rho-(2\tau-\tau^2)=\frac{m^4-6m^3-3m^2+20m+4}{4m^4(m-1)^2}.
+\end{gather*}
+This is positive for all $m\ge6$.
+\end{proposition}
+
+\begin{proof}
+We multiply all masses by $2m(m-1)$. Then the row sums and the column sums are $(m-1)^2$, $m-1$, $m-1$, $(m-1)^2$. The numbers in
+Lemma~\ref{lem:table}(c) are
+\begin{align*}
+  &\tfrac{m-2}{m-1},\quad\tfrac{m-2}{m-1},\quad\tfrac1{m-1},\quad0&&\text{for }j=1,\\
+  &1-\tfrac1{(m-1)^2},\quad\tfrac{m-2}{m-1},\quad\tfrac1{m-1},\quad\tfrac1{(m-1)^2}&&\text{for }j=2,\\
+  &1,\quad\tfrac{m-2}{m-1},\quad\tfrac1{m-1},\quad\tfrac1{m-1}&&\text{for }j=3.
+\end{align*}
+They do not increase, since $m\ge3$. The matrix is symmetric. Let $a=(m-1)(m-2)$ and $b=m-2$. Then
+\begin{gather*}
+  4m^2(m-1)^2K=a(a+2b+2)+2b(a+2b+1)+2(a+b+1),\\
+  4m^2(m-1)^2D=2b(b+1)+2(b+2).
+\end{gather*}
+The difference of the right sides is $a^2+4a(b+1)+2(b^2-1)=(m-1)(m^3-m^2-2m-2)$, so
+\[
+  \tau=\frac{m^3-m^2-2m-2}{2m^2(m-1)}=\frac12-\frac{m+1}{m^2(m-1)} .
+\]
+The midpoints of the four intervals are $\frac12-\frac{m+1}{4m}$, $\frac12-\frac1{4m}$, $\frac12+\frac1{4m}$ and
+$\frac12+\frac{m+1}{4m}$. Since $\rho=12\,\EE\bigl((U-\frac12)(V-\frac12)\bigr)$, we get
+\[
+  \rho=\frac{12}{2m(m-1)\cdot16m^2}\bigl(2a(m+1)^2+4b(m+1)-4(m+1)\bigr)=\frac{3(m+1)\bigl(m(m-1)^2-4\bigr)}{4m^3(m-1)},
+\]
+and this is the value in the proposition. The third formula follows from $\rho-(2\tau-\tau^2)=(1-\tau)^2-(1-\rho)$. Its numerator is
+$16$ for $m=6$, and for $m\ge7$ it is larger than $m^2\bigl(m(m-6)-3\bigr)>0$.
+\end{proof}
+
+For $m=6$ the entries of $60\,S_6$ are only $0$, $1$, $4$ and $20$, and we have $\tau=\frac{83}{180}$, $\rho=\frac{511}{720}$ and
+$\rho-(2\tau-\tau^2)=\frac1{8100}$. The violation is largest for $m=9$, where $\tau=\frac{157}{324}$, $\rho=\frac{715}{972}$ and
+$\rho-(2\tau-\tau^2)=\frac{133}{104976}=0.00126\dots$. If we use $S_9$ instead of $P_1$ in the proof of
+Theorem~\ref{thm:main}(d), then $\alpha=\frac{167}{324}$, $\varepsilon=\frac{133}{27889}$, and $n\ge32$ is enough. So
+\eqref{eq:last} fails for every $\tau$ in $[0.984,1)$.
+
+For $S_9$ the quotient $(1-\rho)/(1-\tau)^2$ is $1-\frac{133}{27889}=0.99523\dots$. With linear programs we found tables with more
+rows for which it is smaller. The file \file{examples.json} contains a table with $15$ rows and $15$ columns whose copula is
+stochastically increasing, with $\tau=0.64502\dots$ and
+\begin{equation}\label{eq:large}
+  1-\rho<0.9906\,(1-\tau)^2 .
+\end{equation}
+
+\begin{question}
+Let $\kappa$ be the infimum of $(1-\rho)/(1-\tau)^2$ over all stochastically increasing pairs with $\tau<1$. By \eqref{eq:factor} and
+\eqref{eq:large} we have $\frac34\le\kappa<0.9906$. What is $\kappa$?
+\end{question}
+
+This constant also describes what happens near $\tau=1$. Let $R(\tau)$ be the largest $\rho$ of a stochastically increasing pair with
+given $\tau$, which exists for the same reason as in the proof of Theorem~\ref{thm:bound}. Then $(1-R(\tau))/(1-\tau)^2$ tends to
+$\kappa$ for $\tau\to1$. It is at least $\kappa$ by definition. On the other hand, take the ordinal sums in the proof of
+Theorem~\ref{thm:main}(d) with any stochastically increasing pair instead of $P_1$, and let $q$ be the quotient
+$(1-\rho)/(1-\tau)^2$ of this pair. The ordinal sums reach every $\tau$ that is close enough to $1$, and their quotient is
+$qQ/(Q-nx(1-x)^2)$. This tends to $q$ for $n\to\infty$, uniformly in $x$, and we can choose $q$ as close to $\kappa$ as we like.
+
+\begin{question}
+For which $\tau$ is $\rho\le2\tau-\tau^2$ true for all stochastically increasing pairs? In particular, is it true for all small
+$\tau$?
+\end{question}
+
+Theorem~\ref{thm:main} shows that it is false immediately to the left of $\frac12,\frac23,\frac34,\dots$ and near $1$. Fredricks and
+Nelsen \cite{FN} gave conditions under which $\rho/\tau$ tends to $\frac32$ when a pair approaches independence.
+
+\begin{question}
+Is \eqref{eq:last} true for pairs with positive likelihood ratio dependence? This is a stronger condition of Lehmann
+\cite{Lehmann}, which for tables says that $p_{ij}p_{kl}\ge p_{il}p_{kj}$ whenever $i<k$ and $j<l$.
+\end{question}
+
+The tables $P_1$, $P_2$ and $S_m$ do not satisfy it, because of their zeros. A local search among tables with this property and with at
+most $8$ rows led only to two equal squares, where \eqref{eq:last} is an equality. Under the stronger assumption of total
+positivity of order three the answer is yes: Eriksson \cite[Theorem 2]{ErA} found the convex hull of the points $(\tau,\rho)$ in this
+case, and all its points satisfy \eqref{eq:last}.
+
+\begin{question}
+What is the largest $\rho$ for given $\tau$ if we assume only that $V$ is stochastically increasing in $U$?
+\end{question}
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files, together with the file \file{examples.json}, which contains the tables $P_1$,
+$P_2$, $S_9$ and the table with $15$ rows. They are written in Python, need no other packages, and run for less than a minute
+each. The proofs do not use them. Only \eqref{eq:large} rests on a computation, with whole numbers.
+
+The program \file{verify.py} uses the formulas of Section~\ref{sec:tables} and exact fractions. It checks the four tables cell by
+cell, Lemma~\ref{lem:sum} for random tables, Lemma~\ref{lem:family} for $3040$ pairs $(h,t)$, tables from the proofs of
+Theorem~\ref{thm:main}(c) and (d) with up to $243$ rows, Proposition~\ref{prop:S} for $m\le60$, and Theorem~\ref{thm:bound} with
+Lemma~\ref{lem:kernel} for $4000$ random tables in which $V$ is stochastically increasing in $U$.
+
+The program \file{second\_check.py} shares no code with the first one. It writes the four tables on grids of equal squares, computes
+the distribution function $C$, and works with the definitions \eqref{eq:def} and with the concavity of $C$ in each variable. For
+$400$ values of $\tau$ between $0.993$ and $0.99999$ it finds the ordinal sum in the proof of Theorem~\ref{thm:main}(d). It tests
+Theorem~\ref{thm:bound} for $6000$ random copulas of another kind, and it computes Table~\ref{tab:bounds}.
+
+The same program contains the calculation for the copula of the preprint \cite{H2}. This copula is
+$C(u,v)=\exp\bigl(-\ell(-\log u,-\log v)\bigr)$ with
+\begin{gather*}
+  \ell(x,y)=\Bigl((x^a+y^a)\,A\Bigl(\frac{x^a}{x^a+y^a}\Bigr)\Bigr)^{1/a},\\
+  A(t)=(1-p)(1-t)+(1-q)t+\bigl((p(1-t))^r+(qt)^r\bigr)^{1/r}.
+\end{gather*}
+Since $\ell(sx,sy)=s\,\ell(x,y)$, it satisfies $C(u^s,v^s)=C(u,v)^s$, as we said in the introduction. With $B(w)=\ell(w,1-w)$ we have
+\cite[Section~2]{MT}
+\[
+  \tau=\int_0^1\frac{w(1-w)}{B(w)}\,dB'(w),\qquad\rho=12\int_0^1\frac{dw}{(1+B(w))^2}-3 .
+\]
+We took $p=0.5$, $q=0.6$ and $r=1.5$. The preprint has $5$ in place of $0.5$, which must be a misprint because $p$ lies between
+$0$ and $1$. For $a=38.4879$ these formulas give $\tau=0.978360$ and $\rho=0.999303$, while $2\tau-\tau^2=0.999532$. The
+approximation of this copula by a table with $500$ rows of equal length has $\tau=0.978097$ and $\rho=0.999295$, and it satisfies
+\eqref{eq:last} as well.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full
+responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AR}
+J. Ansari and M. Rockel, The exact region and an inequality between Chatterjee's and Spearman's rank correlations, \emph{J.
+Multivariate Anal.} \textbf{214} (2026), 105630. \href{https://arxiv.org/abs/2506.15897}{arXiv:2506.15897}.
+
+\bibitem{CG}
+P. Cap\'era\`a and C. Genest, Spearman's $\rho$ is larger than Kendall's $\tau$ for positively dependent random variables,
+\emph{J. Nonparametr. Statist.} \textbf{2} (1993), 183-194.
+\href{https://doi.org/10.1080/10485259308832551}{doi:10.1080/10485259308832551}.
+
+\bibitem{Daniels}
+H. E. Daniels, Rank correlation and population models, \emph{J. Roy. Statist. Soc. Ser. B} \textbf{12} (1950), 171-181.
+\href{https://doi.org/10.1111/j.2517-6161.1950.tb00054.x}{doi:10.1111/j.2517-6161.1950.tb00054.x}.
+
+\bibitem{DurbinStuart}
+J. Durbin and A. Stuart, Inversions and rank correlation coefficients, \emph{J. Roy. Statist. Soc. Ser. B} \textbf{13} (1951),
+303-309. \href{https://doi.org/10.1111/j.2517-6161.1951.tb00095.x}{doi:10.1111/j.2517-6161.1951.tb00095.x}.
+
+\bibitem{ErA}
+L. Eriksson, Rank concordance under total positivity, preprint, AIRR.SCIENCE, ARR-2026-35CQK8SY2H8S5V74, version 1, 21 December
+2026. \url{https://airr.science/papers/ARR-2026-35CQK8SY2H8S5V74/}.
+
+\bibitem{ErB}
+L. Eriksson, The rank region of bivariate extreme value copulas, preprint, AIRR.SCIENCE, ARR-2026-3M6MPJACXJ9Y9SA7, version 1,
+21 December 2026. \url{https://airr.science/papers/ARR-2026-3M6MPJACXJ9Y9SA7/}.
+
+\bibitem{FN}
+G. A. Fredricks and R. B. Nelsen, On the relationship between Spearman's rho and Kendall's tau for pairs of continuous random
+variables, \emph{J. Statist. Plann. Inference} \textbf{137} (2007), 2143-2150.
+\href{https://doi.org/10.1016/j.jspi.2006.06.045}{doi:10.1016/j.jspi.2006.06.045}.
+
+\bibitem{H1}
+W. H\"urlimann, Hutchinson-Lai's conjecture for bivariate extreme value copulas, \emph{Statist. Probab. Lett.} \textbf{61}
+(2003), 191-198. \href{https://doi.org/10.1016/S0167-7152(02)00349-8}{doi:10.1016/S0167-7152(02)00349-8}.
+
+\bibitem{H2}
+W. H\"urlimann, Properties and measures of dependence for the Archimax copula, preprint, 21 February 2004.
+\href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3177546}{SSRN 3177546}.
+
+\bibitem{H3}
+W. H\"urlimann, Properties and measures on dependence for the Archimax copula, \emph{Adv. Appl. Stat.} \textbf{5} (2005),
+125-143. Summary: \href{https://zbmath.org/5071069}{Zbl 1098.62067}.
+
+\bibitem{HL}
+T. P. Hutchinson and C. D. Lai, \emph{Continuous Bivariate Distributions, Emphasising Applications}, Rumsby Scientific,
+Adelaide, 1990.
+
+\bibitem{KLMS}
+D. Kokol Bukov\v{s}ek, P. Lazi\'c, B. Moj\v{s}kerc, and N. Stopar, The exact region determined by Spearman's footrule, Gini's gamma
+and Kendall's tau, \emph{J. Comput. Appl. Math.} \textbf{486} (2026), 117639. Quoted from the preprint
+\href{https://arxiv.org/abs/2601.07993}{arXiv:2601.07993}.
+
+\bibitem{Lehmann}
+E. L. Lehmann, Some concepts of dependence, \emph{Ann. Math. Statist.} \textbf{37} (1966), 1137-1153.
+\href{https://doi.org/10.1214/aoms/1177699260}{doi:10.1214/aoms/1177699260}.
+
+\bibitem{MZ}
+H. Ma and W. Zhang, Counterexamples to Schreyer, Paulin and Trutschnig's upper bound for extreme-value copulas, preprint, 24
+December 2026. \href{https://doi.org/10.5281/zenodo.25600983}{doi:10.5281/zenodo.25600983}.
+
+\bibitem{MT}
+T. Mroz and W. Trutschnig, A sharp inequality for Kendall's $\tau$ and Spearman's $\rho$ of extreme-value copulas, preprint, 2018.
+\href{https://arxiv.org/abs/1811.02256}{arXiv:1811.02256}.
+
+\bibitem{MRG}
+P. Munroe, T. Ransford, and C. Genest, Un contre-exemple \`a une conjecture de Hutchinson et Lai, \emph{C. R. Math. Acad. Sci.
+Paris} \textbf{348} (2010), 305-310.
+\href{https://doi.org/10.1016/j.crma.2010.01.026}{doi:10.1016/j.crma.2010.01.026}.
+
+\bibitem{Nelsen}
+R. B. Nelsen, \emph{An Introduction to Copulas}, Lecture Notes in Statistics 139, Springer, New York, 1999.
+
+\bibitem{Rockel}
+M. Rockel, Kendall and Spearman bounds for Chatterjee's rank correlation under positive dependence, preprint, 2026.
+\href{https://arxiv.org/abs/2606.22074}{arXiv:2606.22074}.
+
+\bibitem{SPT}
+M. Schreyer, R. Paulin, and W. Trutschnig, On the exact region determined by Kendall's $\tau$ and Spearman's $\rho$, \emph{J. R.
+Stat. Soc. Ser. B. Stat. Methodol.} \textbf{79} (2017), 613-633. \href{https://arxiv.org/abs/1502.04620}{arXiv:1502.04620}.
+
+\bibitem{Tru}
+The Omega Institute, \emph{trureturing}, project on GitHub, issue 38191, 2 December 2026, with a formal proof in pull request 38309.
+\url{https://github.com/the-omega-institute/trureturing/issues/38191}.
+
+\end{thebibliography}
+
+\end{document}

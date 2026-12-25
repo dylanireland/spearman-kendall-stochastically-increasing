@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A counterexample to the last conjecture of Hutchinson and Lai on Spearman's rho and Kendall's tau"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  In 1990 Hutchinson and Lai conjectured three inequalities between Spearman's rho and Kendall's tau for pairs of
+  random variables that are stochastically increasing in each other. The last open one, rho <= 2 tau - tau^2, is
+  false. This repository has a paper with explicit counterexamples and with the bound rho <= 3 tau - 2 tau^(3/2),
+  and two programs that check them. Not peer reviewed. The programs are under the MIT License. The paper and the
+  text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - Spearman's rho
+  - Kendall's tau
+  - copula
+  - stochastically increasing
+  - positive dependence
