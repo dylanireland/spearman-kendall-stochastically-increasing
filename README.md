@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10445](https://hexagonmath.org/2612.10445).
 
 Spearman's rho and Kendall's tau are two standard numbers for the question how strongly one quantity goes up when
 another one goes up. In 1990 T. P. Hutchinson and C. D. Lai conjectured three inequalities between them [1]. Two
