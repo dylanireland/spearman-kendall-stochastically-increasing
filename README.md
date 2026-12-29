@@ -73,7 +73,7 @@ tables.
     python3 second_check.py
 
 This takes a few seconds, shares no code with the first program, and computes the same numbers from the
-distribution function on a grid of equal squares. Both programs run on GitHub after every change. The proofs do not
+distribution function on a grid of equal squares. The proofs do not
 use them. Only the statement about the largest table in examples.json rests on a computation.
 
 ## Earlier work
