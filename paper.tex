@@ -103,10 +103,13 @@ equally delicate argument may be needed to prove or disprove the last conjecture
 \begin{equation}\label{eq:last}
   \rho\le2\tau-\tau^2
 \end{equation}
-for all stochastically increasing pairs. Eriksson \cite{ErA} proved in December 2026 that all three inequalities in \eqref{eq:HL}
-are true if $X$ and $Y$ are two order statistics of the same sample, and found the best lower bound
-$\rho\ge1-(1-\tau)^{3/2}$ for pairs with positive likelihood ratio dependence, a condition that is stronger than stochastic
-increase. For stochastically increasing pairs that preprint leaves \eqref{eq:last} open.
+for all stochastically increasing pairs. On 1 December 2026 an anonymous preprint \cite[Theorem A]{An}
+proved both upper bounds in \eqref{eq:HL} for two order statistics $X$ and $Y$ of the same sample. It also has a pair with positive likelihood ratio
+dependence, a condition that is stronger than stochastic increase, and $\rho>\frac32\tau$. Eriksson \cite{ErA} proved the lower bound in \eqref{eq:HL} for order
+statistics as well, and found the best lower bound
+$\rho\ge1-(1-\tau)^{3/2}$ for pairs with positive likelihood ratio dependence. That preprint of 21 December 2026 also has an example \cite[Section~15]{ErA} with
+$\tau=\frac5{18}$ and $\rho=\frac{23}{48}$ in which $Y$ is stochastically increasing in $X$, but not $X$ in $Y$, and \eqref{eq:last} is false. Equal copies of it
+along the diagonal violate \eqref{eq:last} for $\tau$ arbitrarily close to $1$. For stochastically increasing pairs it leaves \eqref{eq:last} open.
 
 For extreme value copulas, which are stochastically increasing, H\"urlimann \cite{H1} published a proof of \eqref{eq:HL}. Mroz
 and Trutschnig \cite[p.~2]{MT} could not follow one step of this proof. They proved in another way that these copulas satisfy
@@ -675,6 +678,8 @@ case, and all its points satisfy \eqref{eq:last}.
 What is the largest $\rho$ for given $\tau$ if we assume only that $V$ is stochastically increasing in $U$?
 \end{question}
 
+By the example in \cite[Section~15]{ErA} that we mentioned in the introduction, it can be larger than $2\tau-\tau^2$.
+
 \section{Programs}\label{sec:programs}
 
 Two programs accompany this paper as ancillary files, together with the file \file{examples.json}, which contains the tables $P_1$,
@@ -713,6 +718,10 @@ responsibility for the contents.
 
 \begin{thebibliography}{99}
 \raggedright
+
+\bibitem{An}
+Anonymous, Rank concordance of order statistics and the enumeration of shifted strips, preprint, Evidence Press, 1 December 2026.
+\href{https://doi.org/10.5281/zenodo.24724638}{doi:10.5281/zenodo.24724638}.
 
 \bibitem{AR}
 J. Ansari and M. Rockel, The exact region and an inequality between Chatterjee's and Spearman's rank correlations, \emph{J.

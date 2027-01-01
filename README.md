@@ -86,9 +86,11 @@ use them. Only the statement about the largest table in examples.json rests on a
   explains.
 - M. Schreyer, R. Paulin and W. Trutschnig [6] found all values of tau and rho that are possible without any
   assumption.
-- L. Eriksson proved in December 2026 that all three inequalities are true for two order statistics of a sample
-  [7], and found all values of tau and rho that are possible for extreme value distributions [8]. For stochastically
-  increasing pairs the question about 2 tau - tau^2 is left open there.
+- An anonymous preprint of 1 December 2026 [9] proved the two upper bounds for two order statistics of a sample. L.
+  Eriksson proved the lower bound for them [7], and found all values of tau and rho that are possible for extreme
+  value distributions [8]. Eriksson also has an example in which only one of the two variables is stochastically
+  increasing in the other, and rho is larger than 2 tau - tau^2 [7]. For pairs that are stochastically increasing in
+  both directions this question is left open there.
 
 How the work was made is stated in the Acknowledgments of the paper.
 
@@ -113,6 +115,8 @@ the conjecture asked for c = 1. The paper proves this with c = 3/4 and shows tha
 8. L. Eriksson, [The rank region of bivariate extreme value
    copulas](https://airr.science/papers/ARR-2026-3M6MPJACXJ9Y9SA7/), preprint ARR-2026-3M6MPJACXJ9Y9SA7, 21 December
    2026.
+9. Anonymous, [Rank concordance of order statistics and the enumeration of shifted
+   strips](https://doi.org/10.5281/zenodo.24724638), preprint, Evidence Press, 1 December 2026.
 
 The paper has the full list of references.
 
